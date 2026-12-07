@@ -1,6 +1,6 @@
 ---
 name: alphainsider
-description: All-in-one access to AlphaInsider skills for API work, strategy creation, backtesting, automation, and broker connections. Loads the matching specialist on request. Use only when the user runs /alphainsider, says "use the alphainsider skill", "route this with alphainsider", or "which AlphaInsider skill".
+description: All-in-one access to AlphaInsider skills for API work, strategy creation, backtesting, automation, and broker connections.
 ---
 
 # AlphaInsider
