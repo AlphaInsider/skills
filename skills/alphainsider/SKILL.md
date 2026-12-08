@@ -24,8 +24,8 @@ Version: 1.2.1
 2. On **Update all**, use available capabilities to update existing older/unknown
    copies from the selected release, preserving installation scope. Keep current/newer
    copies; install no missing skills. Reload updated instructions when supported
-   and resume. If unable to update, report outcomes, link the release, and give
-   suitable manual instructions; continue with available versions.
+   and resume. If an update fails, explain why, link the release, and continue
+   with the available versions.
 
 The all-in-one AlphaInsider skill provides one entry point for API work, strategy
 creation, backtesting, automation, and broker connections. Load the matching
@@ -82,8 +82,7 @@ package, preserving its directory layout and Git ref. For the API skill, save
 the hosted file as described in the catalog. After installation, confirm the
 location, version when available, and whether the agent can discover and load
 the skill. Load it using the source rules above. If installation is unavailable
-or incomplete, report that outcome and provide the catalog's ZIP/upload steps;
-describe a web-loaded skill as loaded for this conversation, not installed.
+or incomplete, explain why and offer to load the skill for this conversation.
 
 Do not require any specialist to be preinstalled. Do not install specialists
 as a side effect of routing. Never inspect or print existing API keys or

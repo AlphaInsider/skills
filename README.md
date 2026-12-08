@@ -41,12 +41,14 @@ for future conversations requires a supported skill manager or skills directory;
 availability depends on your application and account.
 
 <a id="coding-assistants-and-terminal-installation"></a>
+<a id="download-and-install"></a>
 
 ### Ask your agent to install
 
-Copy one prompt into your assistant. When prompted, choose installation for this
-project or globally across projects. A local installation applies to that
-assistant environment; a separate web account needs its own installation.
+Paste the prompt for your skill into your assistant. It fetches the files from
+the linked source. When prompted, choose this project or a global installation.
+A local installation applies to that assistant environment. A separate web
+account needs its own installation.
 
 **AlphaInsider — all-in-one:**
 
@@ -71,52 +73,6 @@ Install the latest alphainsider-broker-connector skill from https://github.com/A
 ```text
 Install the latest alphainsider-api skill from https://api.alphainsider.com/skill.md for use in future conversations. Confirm where it was installed and whether it is ready to use.
 ```
-
-> [!WARNING]
-> If the prompt does not complete installation, use [Download and Install](#download-and-install).
-> Reading a link or attaching a ZIP to an ordinary chat does not install a reusable skill.
-
-### Download and Install
-
-If your assistant supports skill uploads:
-
-1. Download the [AlphaInsider ZIP](https://github.com/AlphaInsider/skills/releases/latest/download/alphainsider.zip),
-   [Strategy Creator ZIP](https://github.com/AlphaInsider/skills/releases/latest/download/alphainsider-strategy-creator.zip),
-   or [Broker Connector ZIP](https://github.com/AlphaInsider/skills/releases/latest/download/alphainsider-broker-connector.zip).
-   Install each one you want to invoke directly.
-2. Upload each ZIP through your application's skill manager, then finish
-   installation and enable it. Use the downloaded file as is.
-3. Start a new conversation and ask the assistant to confirm it can load the
-   skill and its supporting files.
-
-For a specific version, choose its skill ZIP under **Assets** in
-[GitHub releases](https://github.com/AlphaInsider/skills/releases).
-See the [installation guide](https://api.alphainsider.com/resources/agent-skill)
-for web-client instructions.
-
-<details>
-<summary>Manual packaging and the hosted API skill</summary>
-
-If a release has no skill ZIPs, or you need an unreleased branch, download the
-repository's source ZIP, extract it, and open `skills/`. Compress the individual
-skill folder with its `SKILL.md` and references:
-
-```text
-alphainsider-strategy-creator.zip
-└── alphainsider-strategy-creator/
-    ├── SKILL.md
-    └── references/
-```
-
-Keep `.env`, API keys, and generated projects out of the archive. Upload one skill
-folder per ZIP.
-
-For the API skill, save the [hosted file](https://api.alphainsider.com/skill.md)
-as `alphainsider-api/SKILL.md`, then compress and upload that folder. Its linked
-documentation still requires web access. Use this hosted source for API skill
-updates as well.
-
-</details>
 
 If installation is unavailable, an assistant with web access can follow the
 [raw skill links](AGENTS.md#published-skills) for the current conversation. Ask it
@@ -258,8 +214,6 @@ Update my installed alphainsider-broker-connector skill to the latest version fr
 Update my installed alphainsider-api skill from https://api.alphainsider.com/skill.md. Preserve its current installation scope and report what changed.
 ```
 
-For uploaded skills, download a fresh ZIP and replace the installed copy through
-your application's update or import flow. Enable it and start a fresh conversation.
-Uploaded copies do not update automatically from GitHub. AlphaInsider, Strategy
-Creator, and Broker Connector also check for newer stable releases on first interactive use and offer
-to update existing installations; unattended runs skip that check.
+AlphaInsider, Strategy Creator, and Broker Connector also check for newer stable
+releases on first interactive use and offer to update existing installations.
+Unattended runs skip that check.
