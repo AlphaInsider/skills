@@ -201,7 +201,11 @@ runs without extra project copies. The plan records only where each credential
 lives and how the runtime accesses it. Use a protected project `.env` only when
 no suitable supported storage and access method is available. Keep secrets out
 of version control and reports.
-AlphaInsider forward testing requires an account and API key.
+You can define, save, and backtest a strategy with public or supplied data
+without an AlphaInsider account or API key. The assistant asks for a key when
+you choose a step that needs your account, such as setting up forward testing,
+and only if working access is missing. It gives you the steps to create the key
+in your own browser and enter it securely.
 
 > [!IMPORTANT]
 > Installing a skill does not provide hosting, persistent storage, or a scheduler.

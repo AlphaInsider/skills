@@ -30,8 +30,9 @@
 
 ## Check existing access
 
-- After implementation is chosen, [verify access](#verify-access-and-continue)
-  without opening `.env`.
+- [Verify configured access](#verify-access-and-continue) when the chosen step
+  requires the user's AlphaInsider account. Normally this is forward-test setup.
+  An earlier request to use private account data can also require a key.
   - If access works and the account is confirmed, continue without requesting
     the key again.
   - For other services, verify access privately through their configured runtime.
@@ -45,13 +46,17 @@
      `.env.example` files with empty assignments for the required names. Preserve
      existing files without reading them; never copy `.env` into `.env.example`.
 2. Follow the [user action rule](workflow-contracts.md#resolve-the-current-decisions).
-   For a missing AlphaInsider key, adapt this message to the chosen secure entry
-   method. Offer project `.env` only when fallback is needed:
+   For a missing AlphaInsider key, send the developer-settings link to the user.
+   Never open it in the agent's browser, sign in to AlphaInsider, or create or
+   retrieve the key for the user. Adapt this message to the secure entry method:
 
    ```markdown
-   👉 **Action — AlphaInsider API key:** Open the [AlphaInsider developer page](https://alphainsider.com/settings/developers),
-   select the **AI Agent** preset permissions button, and create an API key.
-   Use <selected entry method> to paste it into <selected persistent storage>.
+   👉 **Action — AlphaInsider API key:** Please enter your AlphaInsider API key in
+   <selected secure entry method> as `ALPHAINSIDER_API_KEY`. If you need a new key,
+   sign in to [Developer Settings](https://alphainsider.com/settings/developers) in
+   your own browser. Under **New API Key**, name the key, select **AI Agent**,
+   enter your current password on AlphaInsider, and click **Create Key**.
+   Copy the key while it is displayed and enter it in <selected secure entry method>.
    Tell me when it is saved.
    ```
 
@@ -63,12 +68,12 @@
   Send the raw `ALPHAINSIDER_API_KEY` in the `Authorization` header, with no
   `Bearer` prefix. Follow the hosted [API skill](https://api.alphainsider.com/skill.md)
   and [authentication guide](https://api.alphainsider.com/resources/introduction.md#authentication-and-requests).
-- Verify saved access with `GET /verifyToken`, which shows the key's scopes,
-  before implementation questions. Report only safe results.
-  - Show the returned `user_id` and token `name`, and have the user confirm the
-    account is theirs before continuing. Record the confirmed `user_id` in `plan.md`.
-  - In later chats and scheduled runs, compare the returned `user_id` with the
-    recorded one. If they differ, stop before any AlphaInsider action and ask the
+- Before the requested account operation, verify saved access with
+  `GET /verifyToken`, which shows the key's scopes. Report only safe results.
+  - On first verification, show the returned `user_id` and token `name`, ask the
+    user to confirm the account, and record the confirmed `user_id` in `plan.md`.
+  - On subsequent verifications, compare the returned `user_id` with the
+    confirmed one. If they differ, stop before any AlphaInsider action and ask the
     user; scheduled runs pause and send the action-required notification.
   - Load the key from the runtime's injected environment without printing it or
     putting it in arguments, for example:
