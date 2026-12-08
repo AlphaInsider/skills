@@ -5,7 +5,7 @@ description: All-in-one access to AlphaInsider skills for API work, strategy cre
 
 # AlphaInsider
 
-Version: 1.2.1
+Version: 1.2.2
 
 ## Updates
 

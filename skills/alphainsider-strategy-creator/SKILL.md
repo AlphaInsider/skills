@@ -5,7 +5,7 @@ description: Define, backtest, implement, schedule, resume, and update trading s
 
 # AlphaInsider Strategy Creator
 
-Version: 1.2.1
+Version: 1.2.2
 
 ## Updates
 
