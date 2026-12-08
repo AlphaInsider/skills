@@ -4,10 +4,8 @@ Routable specialists and their canonical sources. The API skill is hosted by
 Mintlify; Strategy Creator and Broker Connector are published from this repository.
 
 For requested installation, use the environment's supported skill manager or
-skill-file storage. If unavailable, provide the
-[Download and Install guide](https://github.com/AlphaInsider/skills#download-and-install) and report
-that installation is incomplete. The guide covers direct skill ZIP downloads,
-manual packaging when assets are unavailable, and the separately hosted API skill.
+skill-file storage. If installation is unavailable, explain why and offer to
+load the skill from its source below for the current conversation.
 
 ## alphainsider-api
 

@@ -11,18 +11,15 @@ This repository publishes reusable AlphaInsider agent skills from `skills/`.
 
 For web-loaded files, resolve relative links against each fetched file's URL,
 retaining the same Git ref (`master` above, or the selected release).
-Human-facing source links point to skill folders; downloads point to release ZIPs.
+Human-facing source links point to skill folders.
 Agent-facing raw `SKILL.md` links support conversation-only fallback. Keep
 installed package references relative.
 
-For requested installation, follow [Ask your agent to install](README.md#ask-your-agent-to-install)
-using the environment's supported skill manager or skill-file storage. Confirm
-the installed location and readiness. If installation is unavailable, report it
-as incomplete and provide the [Download and Install guide](README.md#download-and-install):
-download the latest individual skill ZIP, or the selected version's asset, then
-upload and enable it through the site's skill manager. Package folders manually
-only when release assets are unavailable. Reading a GitHub link or attaching a ZIP
-to a chat is not proof of installation.
+For requested installation, fetch the complete skill from the [latest release](https://github.com/AlphaInsider/skills/releases/latest)
+or the version the user selected. For the API skill, fetch the hosted file above.
+Use the environment's supported skill manager or skills directory and confirm
+where the skill is installed and whether it loads. If installation is incomplete,
+explain why and offer to load the files for the current conversation.
 
 ## Rules
 

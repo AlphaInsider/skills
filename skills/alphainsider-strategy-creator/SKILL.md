@@ -24,8 +24,8 @@ Version: 1.2.0
 2. On **Update all**, use available capabilities to update existing older/unknown
    copies from the selected release, preserving installation scope. Keep current/newer
    copies; install no missing skills. Reload updated instructions when supported
-   and resume. If unable to update, report outcomes, link the release, and give
-   suitable manual instructions; continue with available versions.
+   and resume. If an update fails, explain why, link the release, and continue
+   with the available versions.
 
 ## Start or resume
 
