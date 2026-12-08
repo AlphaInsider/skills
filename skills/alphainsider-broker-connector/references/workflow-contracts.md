@@ -25,8 +25,8 @@
 2. Verify `plan.md`, `connection.md`, `connection.db`, and any scripts survive the
    current chat and remain readable/writable from later chats and scheduled runs,
    and that scheduled runs can open SQLite (Python's standard `sqlite3` module or
-   the `sqlite3` command), use protected credentials through the recorded
-   storage references and access methods, and control pause/resume.
+   the `sqlite3` command), support protected credential access, and control
+   pause/resume. This platform check needs no AlphaInsider key.
    - Establish this from the runtime's official guidance and the current
      environment. The first scheduled run confirms access, and a failure there
      follows [recovery](run-and-recover.md#recover-from-an-error).
@@ -120,7 +120,8 @@
 1. Identify the broker and asset type. Research the
    [broker contract](broker-contract.md) and record findings in `connection.md`.
 2. Present the access options found, with tradeoffs, and let the user choose.
-3. Set up and verify AlphaInsider and broker [credentials](credentials.md).
+3. Set up and verify [broker credentials](credentials.md#broker-credentials-and-sessions)
+   for the chosen access method.
 4. List every account the access reaches: main, sub-accounts, and paper or
    sandbox accounts, plus whether the user can open a new sub-account.
    - Show each account's type, live or paper, asset support, value, and existing
@@ -134,7 +135,9 @@
 
 1. Help the user find, filter, and subscribe to strategies through the
    [API skill](https://api.alphainsider.com/skill.md).
-   - Check the user's active subscriptions against the connection's asset type.
+   - [Verify AlphaInsider access](credentials.md#check-existing-access) when you
+     first need the user's account, normally to check active subscriptions
+     against the connection's asset type.
      Both free and paid strategies qualify, including paid stock strategies.
      Owned strategies also require an active subscription.
    - Subscribe on the user's behalf only with consent and where the API allows;

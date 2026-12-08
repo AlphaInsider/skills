@@ -34,6 +34,9 @@ Version: 1.2.0
    or strategy work.
    - Resume from its `plan.md` before new work; keep generated artifacts outside
      this skill repository.
+   - Define, save, and revise the strategy, write local code, and backtest with
+     public or user-provided data without checking for or requesting an AlphaInsider
+     key. Use the public API documentation freely during research.
    - Let user decisions govern strategy automation.
    - Use judgment for questions, guardrails, implementation, and checks.
 2. Continue from recorded state.
@@ -85,11 +88,10 @@ Version: 1.2.0
 
 ## Implement
 
-1. Configure and verify AlphaInsider API access and other required secrets through
-   [credentials](references/credentials.md).
-   - Reuse the runtime's supported credential store without additional copies;
-     use protected project `.env` only when no suitable storage/access method exists.
-   - Complete any required user-action turn before implementation questions.
+1. When the user's chosen step first needs authenticated AlphaInsider access,
+   such as selecting an owned strategy or creating one for forward testing,
+   [verify saved access and ask for a key only if needed](references/credentials.md).
+   Set up other credentials when their services are needed.
 2. Ask relevant implementation questions.
    - Recommend a new AlphaInsider strategy and offer compatible
      owned strategies, explaining their state and reuse effects.

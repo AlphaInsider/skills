@@ -72,11 +72,12 @@ End each phase with a [next-step question](references/workflow-contracts.md#choo
 
 1. **Access:** confirm persistent storage, SQLite, and scheduling.
 2. **Broker:** research the [broker contract](references/broker-contract.md),
-   let the user choose the access method, set up [credentials](references/credentials.md),
+   let the user choose the access method, set up [broker credentials](references/credentials.md),
    and let the user choose the account from those available, recommending a
    sub-account.
-3. **Allocations:** choose subscribed strategies and targets, leverage,
-   reserves, and start, stop, and deposit/withdrawal behavior.
+3. **Allocations:** verify AlphaInsider access to check subscriptions, then choose
+   strategies and targets, leverage, reserves, and start, stop, and deposit/withdrawal
+   behavior.
 4. **Build:** write the runbook and any broker scripts, initialize
    `connection.md` and `connection.db`, and complete a dry run.
 5. **Activate:** offer a live test trade, then schedule runs and set

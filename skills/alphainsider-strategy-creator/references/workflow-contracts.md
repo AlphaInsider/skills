@@ -23,9 +23,9 @@
    | Hosted agents | Native tasks/routines; persist repository/state beyond disposable checkouts. [Codex cloud](https://learn.chatgpt.com/docs/environments/cloud-environment), [Claude Routines](https://code.claude.com/docs/en/routines), [Grok Bot `/workspace`](https://docs.x.ai/grok-bot/computer-and-apps). |
 
 2. Verify plan/code/state and saved results survive the current chat and remain
-   readable/writable from later chats and fresh scheduled runs. Verify scheduled
-   runs can execute with protected credentials through the recorded storage
-   references and access methods, and control pause/resume.
+   readable/writable from later chats and fresh scheduled runs. Check that the
+   scheduler supports protected credential access and pause/resume. This
+   platform check needs no AlphaInsider key.
    Check actual storage and workspace bindings/permissions against official guidance.
    Cloud Projects may use durable writable storage without a permanent local folder 
    or trial schedule.
@@ -126,7 +126,8 @@
 ## Activate the schedule
 
 1. Recheck [platform and automation access](#check-platform-and-automation-access)
-   for the actual project and task; verify pause/resume support.
+   for the actual project and task, including access to the configured credentials
+   and support for pause/resume.
    - Leave inactive only for an explicit user pause or concrete setup failure;
      preserve user/error pauses and explain the blocker.
 2. Enable new schedules automatically for the next scheduled run during agreed setup.
